@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afrorey DJ | Official</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Montserrat',sans-serif;
+  background: linear-gradient(135deg,#000000,#1a001f);
+  color:white;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px;
+  background:rgba(0,0,0,0.8);
+  position:fixed;
+  width:100%;
+}
+
+nav h2{color:#ff00cc;font-family:'Orbitron';}
+nav a{color:white;margin-left:20px;text-decoration:none;}
+
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('image.png') center/cover no-repeat;
+}
+
+.hero img{
+  max-width:80%;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{filter:drop-shadow(0 0 10px #ff00cc);} 
+  to{filter:drop-shadow(0 0 25px #00ffe7);} 
+}
+
+.section{padding:80px 20px;text-align:center;}
+.section h2{color:#ff00cc;margin-bottom:20px;font-family:'Orbitron';}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:15px;
+  margin:10px;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:10px;
+  padding:10px 20px;
+  background:#ff00cc;
+  color:white;
+  border-radius:20px;
+  text-decoration:none;
+}
+
+/* Review */
+.stars span{font-size:30px;cursor:pointer;color:gray;}
+.stars span.active{color:gold;}
+
+textarea{width:100%;padding:10px;border-radius:10px;margin-top:10px;}
+
+/* WhatsApp */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+}
+.whatsapp img{width:60px;}
+
+footer{padding:20px;text-align:center;background:black;}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>AFROREY</h2>
+  <div>
+    <a href="#">Home</a>
+    <a href="#music">Music</a>
+    <a href="#review">Review</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1 style="font-family:'Orbitron'; font-size:4rem; color:#ff00cc; text-shadow:0 0 20px #ff00cc;">AFROREY DJ</h1>
+  <p>Afro • Bollywood • Club Vibes</p>
+</section>
+
+<section class="section" id="music">
+  <h2>Music & Press</h2>
+
+  <div class="card">
+    <h3>🎧 Mixcloud Set</h3>
+    <a href="https://www.mixcloud.com/afrorey/bollytechbollyafrocommercial/" target="_blank" class="btn">Play Now</a>
+  </div>
+
+  <div class="card">
+    <h3>📁 Press Kit</h3>
+    <a href="presskit.pdf" class="btn">Download</a>
+  </div>
+</section>
+
+<section class="section" id="review">
+  <h2>⭐ Reviews</h2>
+
+  <div class="stars" id="stars">
+    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+  </div>
+
+  <textarea placeholder="Write your review..."></textarea>
+  <br>
+  <button class="btn" onclick="submitReview()">Submit</button>
+  <p id="msg"></p>
+</section>
+
+<a href="https://wa.me/918788849861" target="_blank" class="whatsapp">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+</a>
+
+<footer>
+  <p>© 2026 Afrorey DJ</p>
+</footer>
+
+<script>
+let rating=0;
+const stars=document.querySelectorAll('#stars span');
+
+stars.forEach((star,index)=>{
+  star.onclick=()=>{
+    rating=index+1;
+    stars.forEach((s,i)=>s.classList.toggle('active',i<rating));
+  }
+});
+
+function submitReview(){
+  document.getElementById('msg').innerText="Thanks for your review 🔥";
+}
+</script>
+
+</body>
+</html>
